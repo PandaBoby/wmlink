@@ -64,10 +64,6 @@ export function defaultWmlinkRegion(language: string): WmlinkRegion {
   return language.startsWith("zh") ? "cn" : "intl";
 }
 
-export function wmlinkSite(region: WmlinkRegion): WmlinkSite {
-  return WMLINK_SITES[region];
-}
-
 /**
  * 写进供应商列表的显示名。预设和「连接」按钮共用这一个，避免同一台机器上出现
  * 「稳明光语纪 国内版」和「wmlink 国内版」两套同源配置。

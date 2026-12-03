@@ -624,9 +624,7 @@ impl CodebuddyAccountManager {
             &self.data_dir.join(MARKER_RECORD_FILENAME),
             content.as_bytes(),
         ) {
-            log::warn!(
-                "[CodebuddyAccount] 记录登出标记失败，wmlink 退出后将无法自动恢复: {error}"
-            );
+            log::warn!("[CodebuddyAccount] 记录登出标记失败，wmlink 退出后将无法自动恢复: {error}");
         }
         let credential = std::fs::read_to_string(self.credential_path()).ok();
         if credential.as_deref() != Some(raw) {
