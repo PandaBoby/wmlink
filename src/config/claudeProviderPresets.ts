@@ -3,6 +3,7 @@
  */
 import { ProviderCategory } from "../types";
 import type { PresetFamilyFields } from "./presetFamilies";
+import { WMLINK_SITES, WMLINK_CLAUDE_API_FORMAT } from "./wmlink";
 
 export interface TemplateValueConfig {
   label: string;
@@ -765,6 +766,43 @@ export const providerPresets: ProviderPreset[] = [
     isPartner: true,
     partnerPromotionKey: "claudecn",
     icon: "claudecn",
+  },
+  // 自营网关。国际版 / 国内版域名不同、Key 不通用，靠 regionKey 合成一行再选版本。
+  // 地址只到 /api：Claude Code 自己拼 /v1/messages，官网给 Claude Code 的接入地址
+  // 也是这个。模型不覆盖，用 Claude Code 默认（网关侧做模型映射）。
+  {
+    name: "wmlink 国际版",
+    family: "wmlink",
+    regionKey: "intl",
+    websiteUrl: WMLINK_SITES.intl.homepage,
+    apiKeyUrl: WMLINK_SITES.intl.apiKeyUrl,
+    apiFormat: WMLINK_CLAUDE_API_FORMAT,
+    settingsConfig: {
+      env: {
+        ANTHROPIC_BASE_URL: WMLINK_SITES.intl.claudeBaseUrl,
+        ANTHROPIC_AUTH_TOKEN: "",
+      },
+    },
+    category: "third_party",
+    icon: "wmlink",
+    endpointCandidates: [WMLINK_SITES.intl.claudeBaseUrl],
+  },
+  {
+    name: "wmlink 国内版",
+    family: "wmlink",
+    regionKey: "cn",
+    websiteUrl: WMLINK_SITES.cn.homepage,
+    apiKeyUrl: WMLINK_SITES.cn.apiKeyUrl,
+    apiFormat: WMLINK_CLAUDE_API_FORMAT,
+    settingsConfig: {
+      env: {
+        ANTHROPIC_BASE_URL: WMLINK_SITES.cn.claudeBaseUrl,
+        ANTHROPIC_AUTH_TOKEN: "",
+      },
+    },
+    category: "third_party",
+    icon: "wmlink",
+    endpointCandidates: [WMLINK_SITES.cn.claudeBaseUrl],
   },
   {
     name: "火山 Agent Plan",

@@ -87,6 +87,12 @@ import { ToolInstallRow } from "@/components/settings/ToolInstallRow";
 import { ToolErrorMessage } from "@/components/settings/ToolErrorMessage";
 import { ToolUninstallConfirmDialog } from "./ToolUninstallConfirmDialog";
 import { ManualUninstallDialog } from "./ManualUninstallDialog";
+import { WmlinkConnectButton } from "./WmlinkConnectButton";
+import {
+  useWmlinkStatus,
+  type WmlinkAppStatus,
+} from "@/hooks/useWmlinkConnect";
+import { WmlinkWalletStrip } from "./WmlinkWalletStrip";
 import {
   ENV_BADGE_CONFIG,
   isDesktopManagedTool,
@@ -167,6 +173,12 @@ type DragHandle = {
 /** 可拖动的行把拖动把手交给里面的 `AppRow`（ToolRow 自己渲染 AppRow，不必逐层传参）。 */
 const DragHandleContext = createContext<DragHandle | null>(null);
 
+/**
+ * wmlink 连接状态由页面一次批量读好，经 context 交给各行：逐层传参会穿过
+ * 分组、拖拽壳和几种不同的行类型，而它只被最里面的按钮用到。
+ */
+const WmlinkStatusContext = createContext<Record<string, WmlinkAppStatus>>({});
+
 /** 本机有这个命令行应用：探到了版本、装了但跑不起来，或安装清单里有安装位置（和「卸载」出现的条件一致）。 */
 function isToolPresent(
   info: { version?: string | null; installed_but_broken?: boolean } | undefined,
@@ -202,6 +214,8 @@ function formatCheckedAt(timestamp: number, locale: string): string {
 export function AppsPage() {
   const { t, i18n } = useTranslation();
   const tools = useToolManagement();
+  // 三个可连接的客户端一次读好，经 context 交给各行按钮，避免每行各挂一个查询
+  const wmlinkStatus = useWmlinkStatus();
   const { settings, updateSettings, autoSaveSettings } = useSettings({
     loadDirectories: false,
     loadMetadata: false,
@@ -551,7 +565,7 @@ export function AppsPage() {
     );
 
   return (
-    <>
+    <WmlinkStatusContext.Provider value={wmlinkStatus}>
       <AppPageHeader
         icon={<LayoutGrid className="h-5 w-5" strokeWidth={1.5} />}
         title={t("nav.apps")}
@@ -662,6 +676,9 @@ export function AppsPage() {
         className="min-h-0 flex-1 overflow-y-auto scroll-stable"
       >
         <div ref={tableRef} className="px-6 pb-10 pt-4">
+          <div className="mb-4">
+            <WmlinkWalletStrip />
+          </div>
           <div
             className={cn(
               APP_ROW_GRID,
@@ -797,7 +814,7 @@ export function AppsPage() {
         onConfirm={tools.handleConfirmUpgrade}
         onCancel={tools.handleCancelUpgrade}
       />
-    </>
+    </WmlinkStatusContext.Provider>
   );
 }
 
@@ -991,6 +1008,8 @@ function ToolRow({
     </Button>
   ) : null;
 
+  const wmlinkStatus = useContext(WmlinkStatusContext);
+
   const installHint = t(`appsPage.installHint.${tool}`, { defaultValue: "" });
   // 执行期间副行换成进度：排队中，或已用时间 + 命令最新一行输出
   const progress = isBusy ? tools.toolProgress.get(tool) : undefined;
@@ -1148,7 +1167,15 @@ function ToolRow({
       }
       meta={meta}
       version={version}
-      action={actionButton}
+      action={
+        <>
+          {actionButton}
+          <WmlinkConnectButton
+            app={TOOL_APP_IDS[tool]}
+            status={wmlinkStatus[TOOL_APP_IDS[tool]]}
+          />
+        </>
+      }
       visibility={visibility}
       menu={
         (canUninstall || busyAction === "uninstall") && (

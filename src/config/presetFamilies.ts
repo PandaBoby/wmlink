@@ -48,6 +48,8 @@ export const PRESET_FAMILIES = {
     nameKey: "providerPreset.family.tencent",
     planOrder: ["tokenPlan", "enterpriseLite", "enterprisePro"],
   },
+  // 自营网关：国际版 / 国内版两套独立域名，Key 不通用，故只按地区分版本
+  wmlink: { name: "wmlink" },
   volcengine: {
     name: "Volcengine",
     nameKey: "providerPreset.family.volcengine",

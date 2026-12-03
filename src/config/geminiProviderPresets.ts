@@ -1,5 +1,6 @@
 import type { ProviderCategory } from "@/types";
 import type { PresetFamilyFields } from "./presetFamilies";
+import { WMLINK_SITES } from "./wmlink";
 
 /**
  * Gemini 预设供应商的视觉主题配置
@@ -1122,5 +1123,48 @@ export const geminiProviderPresets: GeminiProviderPreset[] = [
     description: "AIComing",
     category: "aggregator",
     icon: "aicoming",
+  },
+  // 自营网关的 Gemini 原生兼容入口。地址不带 /v1beta，客户端自己拼
+  // /v1beta/models/{model}:generateContent；假 Key 探测该路径两站都返回 401
+  //（不是 404），说明路由存在。模型未用真 Key 核对，按网关文档的通用 flash 填。
+  {
+    name: "wmlink 国际版",
+    family: "wmlink",
+    regionKey: "intl",
+    websiteUrl: WMLINK_SITES.intl.homepage,
+    apiKeyUrl: WMLINK_SITES.intl.apiKeyUrl,
+    settingsConfig: {
+      env: {
+        GOOGLE_GEMINI_BASE_URL: WMLINK_SITES.intl.geminiBaseUrl,
+        GEMINI_API_KEY: "",
+        GEMINI_MODEL: "gemini-3.1-flash",
+      },
+    },
+    baseURL: WMLINK_SITES.intl.geminiBaseUrl,
+    model: "gemini-3.1-flash",
+    description: "wmlink",
+    category: "third_party",
+    endpointCandidates: [WMLINK_SITES.intl.geminiBaseUrl],
+    icon: "wmlink",
+  },
+  {
+    name: "wmlink 国内版",
+    family: "wmlink",
+    regionKey: "cn",
+    websiteUrl: WMLINK_SITES.cn.homepage,
+    apiKeyUrl: WMLINK_SITES.cn.apiKeyUrl,
+    settingsConfig: {
+      env: {
+        GOOGLE_GEMINI_BASE_URL: WMLINK_SITES.cn.geminiBaseUrl,
+        GEMINI_API_KEY: "",
+        GEMINI_MODEL: "gemini-3.1-flash",
+      },
+    },
+    baseURL: WMLINK_SITES.cn.geminiBaseUrl,
+    model: "gemini-3.1-flash",
+    description: "wmlink",
+    category: "third_party",
+    endpointCandidates: [WMLINK_SITES.cn.geminiBaseUrl],
+    icon: "wmlink",
   },
 ];

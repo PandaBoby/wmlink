@@ -248,6 +248,9 @@ describe("App integration with MSW", () => {
     windowMocks.onScaleChanged.mockImplementation(listen);
     localStorage.removeItem("cc-switch-last-view");
     localStorage.removeItem("cc-switch-last-app");
+    // 首屏默认是「接入」页；这组用例测的是供应商页的流程，显式从供应商页开始。
+    // 首屏落点本身由 tests/lib/navigation 覆盖。
+    localStorage.setItem("cc-switch-last-view", "providers");
   });
 
   it("covers basic provider flows via real hooks", async () => {

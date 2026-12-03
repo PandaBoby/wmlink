@@ -99,11 +99,15 @@ export function appPageBelongsTo(page: AppPage, app: AppId): boolean {
   }
 }
 
+/**
+ * 默认落在「接入」页：wmlink 是自营网关的客户端接入器，第一屏该是「哪些客户端接上了」
+ * 而不是供应商列表。供应商页仍然从侧栏进，只是不再是默认落点。
+ */
 export function readStoredView(): View {
   try {
-    return parseView(localStorage.getItem(VIEW_STORAGE_KEY)) ?? "providers";
+    return parseView(localStorage.getItem(VIEW_STORAGE_KEY)) ?? "apps";
   } catch {
-    return "providers";
+    return "apps";
   }
 }
 

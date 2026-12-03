@@ -10,6 +10,7 @@ import type {
 } from "../types";
 import type { PresetTheme } from "./claudeProviderPresets";
 import type { PresetFamilyFields } from "./presetFamilies";
+import { WMLINK_SITES } from "./wmlink";
 
 // MiMo 官方 Codex 目录的系统提示词。
 // https://mimo.mi.com/docs/tokenplan/integration/codex-configuration
@@ -1118,6 +1119,43 @@ requires_openai_auth = true`,
     isPartner: true,
     partnerPromotionKey: "teamorouter",
     icon: "teamorouter",
+  },
+  // 自营网关。官网接入文档给 Codex 的地址带 /v1、默认模型 gpt-4o-mini；
+  // 网关只有 OpenAI 协议，走 openai_chat 由本地代理把 Codex 的 /responses 改写成
+  // /chat/completions（与千帆那几条同一机制）。
+  {
+    name: "wmlink 国际版",
+    family: "wmlink",
+    regionKey: "intl",
+    websiteUrl: WMLINK_SITES.intl.homepage,
+    apiKeyUrl: WMLINK_SITES.intl.apiKeyUrl,
+    category: "third_party",
+    auth: generateThirdPartyAuth(""),
+    config: generateThirdPartyConfig(
+      "wmlink",
+      WMLINK_SITES.intl.openaiBaseUrl,
+      "gpt-4o-mini",
+    ),
+    endpointCandidates: [WMLINK_SITES.intl.openaiBaseUrl],
+    apiFormat: "openai_chat",
+    icon: "wmlink",
+  },
+  {
+    name: "wmlink 国内版",
+    family: "wmlink",
+    regionKey: "cn",
+    websiteUrl: WMLINK_SITES.cn.homepage,
+    apiKeyUrl: WMLINK_SITES.cn.apiKeyUrl,
+    category: "third_party",
+    auth: generateThirdPartyAuth(""),
+    config: generateThirdPartyConfig(
+      "wmlink",
+      WMLINK_SITES.cn.openaiBaseUrl,
+      "gpt-4o-mini",
+    ),
+    endpointCandidates: [WMLINK_SITES.cn.openaiBaseUrl],
+    apiFormat: "openai_chat",
+    icon: "wmlink",
   },
   {
     name: "PPIO",
