@@ -1,4 +1,4 @@
-//! Deep link import functionality for CC Switch
+//! Deep link import functionality for wmlink
 //!
 //! This module implements the ccswitch:// protocol for importing configurations
 //! via deep links. Supports importing:
@@ -29,7 +29,7 @@ use std::sync::Mutex;
 // Re-export public API
 pub use icon_fetch::fetch_deeplink_icon;
 pub use mcp::import_mcp_from_deeplink;
-pub use parser::parse_deeplink_url;
+pub use parser::{parse_deeplink_url, ACCEPTED_SCHEMES};
 pub use prompt::import_prompt_from_deeplink;
 pub use provider::{import_provider_from_deeplink, parse_and_merge_config};
 pub use skill::import_skill_from_deeplink;

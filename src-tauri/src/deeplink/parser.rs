@@ -11,7 +11,12 @@ use url::Url;
 /// Parse a ccswitch:// URL into a DeepLinkImportRequest
 ///
 /// Expected format:
-/// ccswitch://v1/import?resource={type}&...
+/// wmlink://v1/import?resource={type}&...
+///
+/// `ccswitch://` 仍然接受：光语纪的接入文档里已经写了 ccswitch:// 的「导入 wmlink」
+/// 按钮，改品牌不能让它失效。
+pub const ACCEPTED_SCHEMES: &[&str] = &["wmlink", "ccswitch"];
+
 pub fn parse_deeplink_url(url_str: &str) -> Result<DeepLinkImportRequest, AppError> {
     // Parse URL
     let url = Url::parse(url_str)
@@ -19,9 +24,9 @@ pub fn parse_deeplink_url(url_str: &str) -> Result<DeepLinkImportRequest, AppErr
 
     // Validate scheme
     let scheme = url.scheme();
-    if scheme != "ccswitch" {
+    if !ACCEPTED_SCHEMES.contains(&scheme) {
         return Err(AppError::InvalidInput(format!(
-            "Invalid scheme: expected 'ccswitch', got '{scheme}'"
+            "Invalid scheme: expected one of {ACCEPTED_SCHEMES:?}, got '{scheme}'"
         )));
     }
 

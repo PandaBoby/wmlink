@@ -533,7 +533,7 @@ impl McpService {
         Self::project_servers_to_app(&servers, app)
     }
 
-    /// 由 CC Switch 管理 MCP 的应用（Claude Desktop、OpenClaw 不支持）
+    /// 由 wmlink 管理 MCP 的应用（Claude Desktop、OpenClaw 不支持）
     pub fn live_sync_apps() -> Vec<AppType> {
         AppType::all()
             .filter(|app| !matches!(app, AppType::OpenClaw | AppType::ClaudeDesktop))
@@ -552,7 +552,7 @@ impl McpService {
             let app = <AppType as std::str::FromStr>::from_str(raw)?;
             if !managed.contains(&app) {
                 return Err(AppError::Message(format!(
-                    "{} 不支持由 CC Switch 管理 MCP",
+                    "{} 不支持由 wmlink 管理 MCP",
                     app.as_str()
                 )));
             }

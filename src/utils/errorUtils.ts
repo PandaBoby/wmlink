@@ -48,6 +48,8 @@ export const translatePiProviderMutationError = (
 
   if (
     message.includes("models.json changed") ||
+    // 同时认旧品牌名：升级前写下的错误文案、以及旧版本后端返回的串还会出现
+    message.includes("changed outside wmlink") ||
     message.includes("changed outside CC Switch") ||
     message.includes("no longer present in models.json") ||
     message.includes("another value now owns the key")

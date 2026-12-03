@@ -4,7 +4,7 @@ use serde_json::json;
 
 use super::*;
 
-/// 全部落在临时目录里：CC Switch 数据目录、假的 auth 目录、假的 keyblob。
+/// 全部落在临时目录里：wmlink 数据目录、假的 auth 目录、假的 keyblob。
 struct Fixture {
     _dir: tempfile::TempDir,
     data_dir: PathBuf,

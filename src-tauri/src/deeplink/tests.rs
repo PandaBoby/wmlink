@@ -1995,3 +1995,30 @@ fn copilot_inline_links_keep_credentials_and_all_model_ids_after_preview() {
         );
     }
 }
+
+#[test]
+fn accepts_both_wmlink_and_legacy_ccswitch_schemes() {
+    // 改品牌后自己发 wmlink://，但光语纪的接入文档已经把 ccswitch:// 写进用户手册，
+    // 那条路径必须继续可用，否则点了「导入 wmlink」会被拒。
+    for scheme in ["wmlink", "ccswitch"] {
+        let url = format!(
+            "{scheme}://v1/import?resource=provider&app=claude&name=Test&endpoint=https%3A%2F%2Fapi.example.com&apiKey=sk-test"
+        );
+        let request = parse_deeplink_url(&url).unwrap_or_else(|e| {
+            panic!("{scheme} should be accepted, got {e:?}");
+        });
+        assert_eq!(request.name.as_deref(), Some("Test"));
+    }
+
+    // 别的 scheme 仍然拒绝
+    for url in [
+        "https://v1/import?resource=provider&app=claude&name=Test",
+        "wmlink2://v1/import?resource=provider&app=claude&name=Test",
+    ] {
+        let err = parse_deeplink_url(url).unwrap_err();
+        assert!(
+            format!("{err:?}").contains("Invalid scheme"),
+            "{url} should be rejected"
+        );
+    }
+}

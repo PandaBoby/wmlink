@@ -576,7 +576,7 @@
         "title": "Uygulama Tanılama Günlükleri",
         "description": "Uygulama tanılama günlükleri için çıkış düzeyini kontrol edin",
         "enabled": "Tanılama Günlüklerini Etkinleştir",
-        "enabledDescription": "cc-switch.log'u kontrol eder; istek kullanım kayıtları ve Crash.log etkilenmez",
+        "enabledDescription": "wmlink.log'u kontrol eder; istek kullanım kayıtları ve Crash.log etkilenmez",
         "openLog": "Günlüğü aç",
         "openLogFailed": "Günlük konumu açılamadı: {{error}}",
         "level": "Günlük Düzeyi",

@@ -216,7 +216,7 @@ fn import_rejects_cross_file_statements_and_leaves_no_file_behind() -> Result<()
         // 真正拦下来的必须是 authorizer。
         let malicious = format!(
             "{}\n{}\n",
-            super::CC_SWITCH_SQL_EXPORT_HEADER,
+            super::SQL_EXPORT_HEADER,
             template.replace("{path}", &target.to_string_lossy().replace('\'', "''"))
         );
 
@@ -339,7 +339,7 @@ fn import_interrupts_infinite_recursive_cte_before_hanging() -> Result<(), AppEr
     let db = Database::memory()?;
     let dos_sql = format!(
         "{}\nWITH RECURSIVE cnt(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM cnt) SELECT MAX(x) FROM cnt;\n",
-        super::CC_SWITCH_SQL_EXPORT_HEADER
+        super::SQL_EXPORT_HEADER
     );
 
     let started = std::time::Instant::now();
@@ -687,14 +687,14 @@ fn import_rejects_header_only_sql_and_keeps_existing_database() -> Result<(), Ap
 
     let header_only = format!(
         "{}\nPRAGMA foreign_keys=OFF;\nBEGIN TRANSACTION;\nCOMMIT;\n",
-        super::CC_SWITCH_SQL_EXPORT_HEADER
+        super::SQL_EXPORT_HEADER
     );
     let error = target
         .import_sql_string(&header_only)
         .expect_err("缺少原始 schema 的文件必须被拒绝");
     assert!(
-        error.to_string().contains("required CC Switch tables")
-            || error.to_string().contains("CC Switch 必需表"),
+        error.to_string().contains("required wmlink tables")
+            || error.to_string().contains("wmlink 必需表"),
         "应由原始 schema 校验拒绝，实际错误: {error}"
     );
 
@@ -803,7 +803,7 @@ fn failed_sql_import_keeps_the_existing_database_unchanged() -> Result<(), AppEr
 
     let invalid_sql = format!(
         "{}\nBEGIN TRANSACTION;\nCREATE TABLE partial (id INTEGER);\nTHIS IS NOT SQL;\n",
-        super::CC_SWITCH_SQL_EXPORT_HEADER
+        super::SQL_EXPORT_HEADER
     );
     assert!(target.import_sql_string(&invalid_sql).is_err());
 
@@ -839,7 +839,7 @@ fn import_rejects_truncated_open_transaction_and_keeps_live_database() -> Result
     let exported = source.export_sql_string()?;
     let truncated = exported
         .strip_suffix("COMMIT;\nPRAGMA foreign_keys=ON;\n")
-        .expect("CC Switch export should end with a committed transaction");
+        .expect("wmlink export should end with a committed transaction");
 
     let target = Database::memory()?;
     {
@@ -887,7 +887,7 @@ fn import_still_accepts_legacy_single_row_insert_exports() -> Result<(), AppErro
              INSERT INTO skills (key, installed, installed_at)
              VALUES ('claude:legacy-skill', 1, 1700000000);
              COMMIT;\nPRAGMA foreign_keys=ON;\n",
-        super::CC_SWITCH_SQL_EXPORT_HEADER,
+        super::SQL_EXPORT_HEADER,
         crate::database::tests::V3_8_SCHEMA_V1_SQL,
     );
 

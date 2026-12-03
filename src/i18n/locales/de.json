@@ -576,7 +576,7 @@
         "title": "Diagnoseprotokolle der Anwendung",
         "description": "Ausgabestufe der Diagnoseprotokolle der Anwendung steuern",
         "enabled": "Diagnoseprotokolle aktivieren",
-        "enabledDescription": "Steuert cc-switch.log; Nutzungsdaten von Anfragen und crash.log sind nicht betroffen",
+        "enabledDescription": "Steuert wmlink.log; Nutzungsdaten von Anfragen und crash.log sind nicht betroffen",
         "openLog": "Protokoll öffnen",
         "openLogFailed": "Der Speicherort des Protokolls konnte nicht geöffnet werden: {{error}}",
         "level": "Protokollstufe",

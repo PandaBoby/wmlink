@@ -37,7 +37,7 @@ pub fn session_roots() -> Vec<PathBuf> {
 enum ResumeMode {
     /// Default CLI conversation resumed with `agy --conversation=<id>`.
     Default,
-    /// CC Switch API-key private profile resumed with `agy --gemini_dir=<dir> --conversation=<id>`.
+    /// wmlink API-key private profile resumed with `agy --gemini_dir=<dir> --conversation=<id>`.
     PrivateProfile(PathBuf),
     /// Desktop app (`antigravity`), standalone IDE (`antigravity-ide`), or external ACP-managed
     /// conversation (standalone `antigravity-acp` or T3 Code) that cannot be resumed via
