@@ -5677,8 +5677,7 @@
       "switched": "「{{name}}」に切り替えました。Antigravity が実行中の場合は、再起動すると有効になります。",
       "switchFailed": "Antigravity アカウントの切り替えに失敗しました"
     }
-  }
-,
+  },
   "wmlink": {
     "connect": "wmlink に接続",
     "reconnect": "再接続",

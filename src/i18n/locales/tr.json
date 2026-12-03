@@ -5677,8 +5677,7 @@
       "switched": "「{{name}}」 hesabına geçildi. Antigravity çalışıyorsa değişikliğin geçerli olması için yeniden başlatın.",
       "switchFailed": "Antigravity hesabı değiştirilemedi"
     }
-  }
-,
+  },
   "wmlink": {
     "connect": "wmlink'e bağlan",
     "reconnect": "Yeniden bağlan",

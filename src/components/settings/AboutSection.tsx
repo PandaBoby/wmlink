@@ -334,9 +334,7 @@ export function AboutSection({
           type="button"
           variant="neutral"
           size="compact"
-          onClick={() =>
-            settingsApi.openExternal(WMLINK_SITES.intl.homepage)
-          }
+          onClick={() => settingsApi.openExternal(WMLINK_SITES.intl.homepage)}
         >
           <Globe className="h-3.5 w-3.5" />
           {t("settings.officialWebsite")}

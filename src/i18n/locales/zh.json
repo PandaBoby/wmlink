@@ -5677,8 +5677,7 @@
       "switched": "已切换到「{{name}}」，若 Antigravity 正在运行，重启后生效。",
       "switchFailed": "切换 Antigravity 账号失败"
     }
-  }
-,
+  },
   "wmlink": {
     "connect": "连接 wmlink",
     "reconnect": "重新接入",

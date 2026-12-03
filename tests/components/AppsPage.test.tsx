@@ -66,6 +66,8 @@ vi.mock("@/lib/api", () => ({ settingsApi: mocks }));
 vi.mock("@/lib/api/providers", () => ({
   providersApi: {
     getClaudeDesktopStatus: async () => mocks.desktopStatus,
+    // 「连接 wmlink」的状态查询：这里一律返回空，等于三个客户端都未接入
+    getAll: async () => ({}),
   },
 }));
 vi.mock("@/hooks/useSettings", () => ({
@@ -824,5 +826,26 @@ describe("AppsPage visibility column", () => {
         callsBefore,
       ),
     );
+  });
+
+  it("shows the wallet strip and a connect button on the three gateway clients", async () => {
+    await renderApps();
+
+    // 钱包条是占位：不显示编造的数字，只给「未接入」和充值入口
+    expect(screen.getByText("wmlink.balanceLabel")).toBeInTheDocument();
+    expect(screen.getByText("wmlink.balancePlaceholder")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "wmlink.recharge" }),
+    ).toBeInTheDocument();
+
+    // Claude / Codex / Gemini 各有一个连接按钮；别的客户端没有对应的自营预设
+    for (const name of ["Claude Code", "Codex", "Gemini CLI"]) {
+      expect(
+        card(name).getByRole("button", { name: /wmlink\.connect/ }),
+      ).toBeInTheDocument();
+    }
+    expect(
+      card("OpenCode").queryByRole("button", { name: /wmlink\.connect/ }),
+    ).toBeNull();
   });
 });

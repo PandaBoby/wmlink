@@ -442,8 +442,7 @@ export function WorkBuddyAccountSection({
         }
         othersRemain={accounts.length > 1}
         note={t("authCenter.workbuddy.removeNote", {
-          defaultValue:
-            "只删除 wmlink 里的快照，不会让 WorkBuddy 退出登录。",
+          defaultValue: "只删除 wmlink 里的快照，不会让 WorkBuddy 退出登录。",
         })}
         pending={isRemovingAccount}
         onConfirm={confirmRemove}

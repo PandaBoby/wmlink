@@ -5677,8 +5677,7 @@
       "switched": "Switched to \"{{name}}\". If Antigravity is running, restart it for the change to take effect.",
       "switchFailed": "Couldn't switch the Antigravity account"
     }
-  }
-,
+  },
   "wmlink": {
     "connect": "Connect wmlink",
     "reconnect": "Reconnect",

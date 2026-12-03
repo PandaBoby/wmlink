@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Loader2, Plug } from "lucide-react";
 import type { AppId } from "@/lib/api";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   Dialog,
   DialogContent,
@@ -83,7 +84,7 @@ export function WmlinkConnectButton({
             <p className="text-caption text-fg-2">
               {t("wmlink.keyHint", { site: site.homepage })}
             </p>
-            <input
+            <Input
               type="password"
               autoFocus
               value={apiKey}
@@ -93,7 +94,7 @@ export function WmlinkConnectButton({
               }}
               placeholder="sk-..."
               aria-label={t("wmlink.keyTitle")}
-              className="w-full rounded-control border border-border bg-surface px-3 py-2 font-mono text-body text-fg-1 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="font-mono"
             />
           </div>
           <DialogFooter>

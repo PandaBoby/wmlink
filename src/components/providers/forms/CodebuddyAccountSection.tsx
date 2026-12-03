@@ -272,8 +272,7 @@ export const CodebuddyAccountSection: React.FC<
         }
         othersRemain={accounts.length > 1}
         note={t("authCenter.codebuddy.removeNote", {
-          defaultValue:
-            "只删除 wmlink 里的副本，不会让 CodeBuddy 退出登录。",
+          defaultValue: "只删除 wmlink 里的副本，不会让 CodeBuddy 退出登录。",
         })}
         pending={isRemovingAccount}
         onConfirm={confirmRemove}

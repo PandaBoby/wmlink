@@ -5677,8 +5677,7 @@
       "switched": "Zu „{{name}}“ gewechselt. Falls Antigravity läuft, starten Sie es neu, damit die Änderung wirksam wird.",
       "switchFailed": "Antigravity-Konto konnte nicht gewechselt werden"
     }
-  }
-,
+  },
   "wmlink": {
     "connect": "Mit wmlink verbinden",
     "reconnect": "Erneut verbinden",
