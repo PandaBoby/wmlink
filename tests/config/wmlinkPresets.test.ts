@@ -7,6 +7,7 @@ import {
   WMLINK_SITES,
   WMLINK_CLAUDE_API_FORMAT,
   defaultWmlinkRegion,
+  wmlinkProviderName,
   type WmlinkRegion,
 } from "@/config/wmlink";
 
@@ -17,8 +18,8 @@ import {
 
 const REGIONS = ["intl", "cn"] as const;
 
-const presetName = (region: WmlinkRegion) =>
-  `wmlink ${region === "cn" ? "国内版" : "国际版"}`;
+// 预设名就是写进供应商列表的显示名：两处共用 wmlinkProviderName，不许各写一遍
+const presetName = (region: WmlinkRegion) => wmlinkProviderName(region);
 
 function find<T extends { name: string }>(list: T[], name: string): T {
   const preset = list.find((item) => item.name === name);
@@ -118,6 +119,17 @@ describe("wmlink presets", () => {
           GEMINI_API_KEY: "",
         },
       });
+    }
+  });
+
+  it("预设名与写进供应商列表的名字是同一个，不许各写一遍", () => {
+    for (const region of REGIONS) {
+      const name = wmlinkProviderName(region);
+      // 这三处曾经各写一遍 "wmlink 国内版"，改中文名时漏了一处就会在用户列表里
+      // 出现「稳明光语纪 国内版」和「wmlink 国内版」两张同源卡
+      expect(find(providerPresets, name).name).toBe(name);
+      expect(find(codexProviderPresets, name).name).toBe(name);
+      expect(find(geminiProviderPresets, name).name).toBe(name);
     }
   });
 

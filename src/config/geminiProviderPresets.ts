@@ -1128,7 +1128,7 @@ export const geminiProviderPresets: GeminiProviderPreset[] = [
   // /v1beta/models/{model}:generateContent；假 Key 探测该路径两站都返回 401
   //（不是 404），说明路由存在。模型未用真 Key 核对，按网关文档的通用 flash 填。
   {
-    name: "wmlink 国际版",
+    name: WMLINK_SITES.intl.label,
     family: "wmlink",
     regionKey: "intl",
     websiteUrl: WMLINK_SITES.intl.homepage,
@@ -1148,7 +1148,7 @@ export const geminiProviderPresets: GeminiProviderPreset[] = [
     icon: "wmlink",
   },
   {
-    name: "wmlink 国内版",
+    name: WMLINK_SITES.cn.label,
     family: "wmlink",
     regionKey: "cn",
     websiteUrl: WMLINK_SITES.cn.homepage,

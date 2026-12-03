@@ -1124,7 +1124,7 @@ requires_openai_auth = true`,
   // 网关只有 OpenAI 协议，走 openai_chat 由本地代理把 Codex 的 /responses 改写成
   // /chat/completions（与千帆那几条同一机制）。
   {
-    name: "wmlink 国际版",
+    name: WMLINK_SITES.intl.label,
     family: "wmlink",
     regionKey: "intl",
     websiteUrl: WMLINK_SITES.intl.homepage,
@@ -1141,7 +1141,7 @@ requires_openai_auth = true`,
     icon: "wmlink",
   },
   {
-    name: "wmlink 国内版",
+    name: WMLINK_SITES.cn.label,
     family: "wmlink",
     regionKey: "cn",
     websiteUrl: WMLINK_SITES.cn.homepage,

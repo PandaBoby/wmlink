@@ -8,8 +8,9 @@ import type { Provider } from "@/types";
 
 /**
  * 「连接 wmlink」会写用户的客户端配置，写错就是把别人的 Codex / Claude 弄坏。
- * 这里锁住三件事：新接入只 add 一次（addToLive=false）再 switch；重连按名字原地
- * update 而不是堆重复卡；三个客户端各自写到自己的地址上。
+ * 这里锁住三件事：新接入只 add 一次（addToLive=false）再 switch；重连时原地
+ * update 而不是堆重复卡（按站点域名认，用户自己起的名字也认得出来）；三个客户端
+ * 各自写到自己的地址上。
  */
 
 const apiMocks = vi.hoisted(() => ({
@@ -64,13 +65,19 @@ function renderStatus() {
 const existingWmlink = (id: string, key: string): Provider =>
   ({
     id,
-    name: "wmlink 国内版",
-    settingsConfig: { env: { ANTHROPIC_AUTH_TOKEN: key } },
+    name: "稳明光语纪 国内版",
+    settingsConfig: {
+      env: {
+        ANTHROPIC_BASE_URL: "https://wenming7.cn/api",
+        ANTHROPIC_AUTH_TOKEN: key,
+      },
+    },
   }) as Provider;
 
 describe("useWmlinkConnect", () => {
   beforeEach(() => {
-    vi.clearAllMocks();
+    // resetAllMocks 而非 clearAllMocks：上一个用例设的 mockResolvedValue 会留到下一个
+    vi.resetAllMocks();
     apiMocks.getAll.mockResolvedValue({});
     apiMocks.getCurrent.mockResolvedValue("");
     apiMocks.add.mockResolvedValue(true);
@@ -127,7 +134,7 @@ describe("useWmlinkConnect", () => {
     });
   });
 
-  it("重连时按名字原地更新，不新增重复卡", async () => {
+  it("重连时原地更新已有的同站点卡，不新增重复卡", async () => {
     apiMocks.getAll.mockResolvedValue({
       "old-id": existingWmlink("old-id", "sk-old"),
     });

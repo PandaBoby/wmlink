@@ -771,7 +771,7 @@ export const providerPresets: ProviderPreset[] = [
   // 地址只到 /api：Claude Code 自己拼 /v1/messages，官网给 Claude Code 的接入地址
   // 也是这个。模型不覆盖，用 Claude Code 默认（网关侧做模型映射）。
   {
-    name: "wmlink 国际版",
+    name: WMLINK_SITES.intl.label,
     family: "wmlink",
     regionKey: "intl",
     websiteUrl: WMLINK_SITES.intl.homepage,
@@ -788,7 +788,7 @@ export const providerPresets: ProviderPreset[] = [
     endpointCandidates: [WMLINK_SITES.intl.claudeBaseUrl],
   },
   {
-    name: "wmlink 国内版",
+    name: WMLINK_SITES.cn.label,
     family: "wmlink",
     regionKey: "cn",
     websiteUrl: WMLINK_SITES.cn.homepage,

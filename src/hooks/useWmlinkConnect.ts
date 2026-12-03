@@ -12,6 +12,7 @@ import {
   WMLINK_SITES,
   WMLINK_CLAUDE_API_FORMAT,
   defaultWmlinkRegion,
+  wmlinkProviderName,
   type WmlinkRegion,
 } from "@/config/wmlink";
 import { codexProviderPresets } from "@/config/codexProviderPresets";
@@ -30,11 +31,13 @@ import { codexProviderPresets } from "@/config/codexProviderPresets";
 /** 能一键连接的客户端；其余应用没有对应的自营预设，给它们显示「打开终端」更诚实。 */
 export const WMLINK_CONNECTABLE: AppId[] = ["claude", "codex", "gemini"];
 
-/** 已连上时按钮改成「重新接入」，所以这里只认出「这张卡是不是 wmlink」。 */
-const WMLINK_PROVIDER_PREFIX = "wmlink";
-
-function wmlinkProviderName(region: WmlinkRegion): string {
-  return `${WMLINK_PROVIDER_PREFIX} ${region === "cn" ? "国内版" : "国际版"}`;
+/**
+ * 认出「这张卡是不是自营网关」。按站点域名判而不是按名字：用户可能自己起过
+ * 别的名字（本机就有一份「明稳光语纪-国内版」），名字不可靠，域名才可靠。
+ */
+function isWmlinkProvider(provider: Provider): boolean {
+  const text = JSON.stringify(provider.settingsConfig ?? {});
+  return text.includes("wenming7.cn") || text.includes("wenming7.com");
 }
 
 /** 从已存在的 wmlink 供应商里取 Key，省得每个客户端各输一次。 */
@@ -43,7 +46,7 @@ function readExistingKey(
 ): string | undefined {
   if (!providers) return undefined;
   for (const provider of Object.values(providers)) {
-    if (!provider.name?.startsWith(WMLINK_PROVIDER_PREFIX)) continue;
+    if (!isWmlinkProvider(provider)) continue;
     const env = (provider.settingsConfig as { env?: Record<string, string> })
       .env;
     const key = env?.ANTHROPIC_AUTH_TOKEN || env?.ANTHROPIC_API_KEY;
@@ -175,7 +178,11 @@ export function useWmlinkConnect(activeApp: AppId) {
       setConnectingApp(targetApp);
       try {
         const all = await providersApi.getAll(targetApp);
-        const existing = Object.values(all).find((p) => p.name === name);
+        // 先按「同一站点」找：用户可能已经自己配过这家（本机就有「明稳光语纪-国内版」），
+        // 那不是我们建的卡，但也不该在它旁边再插一张同源的。原地更新那张最贴近用户意图。
+        const existing =
+          Object.values(all).find((p) => p.name === name) ??
+          Object.values(all).find(isWmlinkProvider);
         const provider = buildProvider(targetApp, region, apiKey, existing?.id);
 
         if (existing) {
